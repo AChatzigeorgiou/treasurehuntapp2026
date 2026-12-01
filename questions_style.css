@@ -5,3 +5,14 @@ body {
     margin: 0;
     background: url("assets/Sea.png") top center / cover no-repeat fixed; /* https://wallpapercave.com/w/wp4639607 */
 }
+
+header {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+}
+
+.leaderboard-button img {
+    width: 40px;
+    display: block;
+}

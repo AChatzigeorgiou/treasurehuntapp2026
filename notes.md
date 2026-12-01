@@ -1,7 +1,7 @@
 ### What's left:
-* Index 一 40%
+* Index 一 60%
 * App 一 30%
-* Start 一 30%
+* Start 一 40%
 * Questions 一 1%  
 * Leaderboard 一 0%
 * Test 一 0%
@@ -67,3 +67,12 @@ Wednesday 25/11
 - Start page progression
 - App page progression
 - Created Questions page
+
+## Meeting 8
+Tuesday 01/12
+
+- Implemented API to Start page (Andronikos & Stern)
+- Started development on questions.html (Stern & Fedonas)
+- Updated Start Page (Fedonas)
+- Updated README.md (Fedonas)
+- Created Leaderboard (Stern)

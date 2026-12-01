@@ -1,0 +1,7 @@
+/* Gen */
+body {
+    position: relative;
+    padding: 3rem;
+    margin: 0;
+    background: url("assets/Sea.png") top center / cover no-repeat fixed; /* https://wallpapercave.com/w/wp4639607 */
+}

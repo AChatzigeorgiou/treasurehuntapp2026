@@ -1,9 +1,18 @@
 /* Gen */
 body {
-    position: relative;
-    padding: 3rem;
     margin: 0;
-    background: url("assets/pirate_treasure_background.png") top center / cover no-repeat fixed; /* https://wallpapercave.com/w/wp4639607 */
+    padding: 3rem;
+
+}
+
+.bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
 }
 
 header {
@@ -16,3 +25,7 @@ header {
     width: 40px;
     display: block;
 }
+
+
+
+

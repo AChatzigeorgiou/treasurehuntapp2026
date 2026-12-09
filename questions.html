@@ -15,13 +15,26 @@
 
     </head>
 
+    <body>
+
     <header>
         <a class="leaderboard-button" href="leaderboard.html" aria-label="View Leaderboard">
             <img src="https://cdn-icons-png.flaticon.com/512/7546/7546889.png" alt="Leaderboard Button">
+
         </a>
     </header>
 
-    <body>
+    <img class="bg" src="assets/Treasure_hunt_img.png" alt="">
+
+
+    <h2 id="progress">Loading Adventure...</h2>
+    <p id="score">Score: 0</p>
+    <div id="question"></div>
+
+    <button id="submitBtn" onclick="submitAnswer()">Submit</button>
+    <button id="skipBtn" onclick="skipQuestion()">Skip</button>
+    <p id="feedback"></p>
+
 
 
 

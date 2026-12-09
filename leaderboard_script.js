@@ -1,4 +1,4 @@
-console.log("SCRIPT LOADED");
+ console.log("SCRIPT LOADED");
 
 async function loadLeaderboard() {
 

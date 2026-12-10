@@ -41,7 +41,15 @@ header {
         background-repeat: no-repeat;
     }
 }
-
+#submitBtn,
+#skipBtn,
+#qrBtn {
+    background-color: orange;
+    color: white;
+    border: 1px solid darkorange;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
 
 
 

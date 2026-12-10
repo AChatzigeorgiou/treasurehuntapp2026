@@ -52,19 +52,6 @@ p {
     font-family: "Pirata One", serif;
 }
 
-footer {
-    /*https://wpshout.com/snippets/sticky-footer-with-css/*/
-    /*https://css-tricks.com/snippets/css/a-guide-to-flexbox/*/
-    /*https://stackoverflow.com/questions/43301938/using-left-0-and-right-0-on-the-same-element*/
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 2rem;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: flex-end;
-}
-
 
   /*****************/
  /* Classes & IDs */
@@ -166,15 +153,20 @@ footer {
 }
 
 
-.footer-images {
+.socials {
+    /*https://css-tricks.com/snippets/css/a-guide-to-flexbox/*/
+    /*https://stackoverflow.com/questions/43301938/using-left-0-and-right-0-on-the-same-element*/
+    position: fixed;
+    right: 1rem;
+    bottom: 2rem;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: center;
     gap: 5px;
-    margin-right: 5px;
+    z-index: 10;
 }
 
-.footer-images img {
+.socials img {
     display: block;
     width: 70px;
     max-width: 10vw;
@@ -276,6 +268,7 @@ footer {
         font-size: 120%;
         font-weight: 500;
         font-family: "Edu NSW ACT Cursive", cursive;
+        margin: 10%;
     }
 
     .team-table {
@@ -319,5 +312,8 @@ footer {
         font-family: "Playwrite FR Trad", cursive;
     }
 
+    .socials img {
+        width: 45px;
+    }
+
 }
-/* #ffb714 #ffd99a*/

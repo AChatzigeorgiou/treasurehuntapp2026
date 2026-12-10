@@ -9,7 +9,7 @@ scanner.addListener('scan', function (content) {
 Instascan.Camera.getCameras().then(function (cameras) {
     console.log(cameras);
     if (cameras.length > 0) {
-        scanner.start(cameras[0]);
+       scanner.start(cameras[cameras.length - 1]);
     } else {
         alert("No camera found.");
     }

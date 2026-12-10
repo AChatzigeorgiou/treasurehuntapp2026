@@ -17,24 +17,27 @@
 ## ⚓️ The Quest
 <h4>
 
-Your device shows what they left behind. Follow where it leads
-<br>
-Every riddle is a step -> Every step leads to gold
+Every riddle is a step ➩ Every step leads to gold
 
 <br>
+A webapp-focused treasure hunt - quiz adventure based on the
+<a href="https://codecyprus.org/2024/index_el.htm">API</a>
+developed by
+<a href="https://www.uclancyprus.ac.cy/">UCLan Cyprus</a> !
+<!--
 The old ones keep their secrets locked 🔒
 <br>
 You already have the key 🧠
-
+-->
 </h4>
 
 ---
 ## 🏴‍☠️ Get Started
 
 ### 📱 
->Download the [webapp]()
+>Download the [<ins>webapp</ins>](http://app.codecyprus.org/)
 
-### 🖥
+### 🖥️
 >Open the **[<ins>website</ins>](https://achatzigeorgiou.github.io/treasurehuntapp2026/)** in your browser
 
 ---
@@ -44,34 +47,34 @@ You already have the key 🧠
     <td align="center" width="150">
       <a href="https://github.com/AChatzigeorgiou"><img src="https://github.com/AChatzigeorgiou.png" width="120" /></a><br />
       <b>Andronikos</b><br />
-      <sub><!--[Description]--></sub>
+      <sub>Start page <br> Questions Page</sub>
     </td>
     <td align="center" width="150">
       <a href="https://github.com/StearnC"><img src="https://github.com/StearnC.png" width="120" /></a><br />
       <b>Stearn</b><br />
-      <sub><!--[Description2]--></sub>
+      <sub>Start page <br> Questions Page <br> Leaderboard</sub>
     </td>
     <td align="center" width="150">
       <a href="https://github.com/FedonasMelis"><img src="https://github.com/FedonasMelis.png" width="120" /></a><br />
       <b>Fedonas</b><br />
-      <sub><!--[Description3]--></sub>
+      <sub>Landing Page <br> App Page <br> Questions Page</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="150">
       <a href="https://github.com/spyroscon24"><img src="https://github.com/spyroscon24.png" width="120" /></a><br />
       <b>Spyros</b><br />
-      <sub><!--[Description4]--></sub>
+      <sub>Social Media <br> Test Page</sub>
     </td>
     <td align="center" width="150">
       <a href="https://github.com/AlexisPavlou"><img src="https://github.com/AlexisPavlou.png" width="120" /></a><br />
       <b>Alexis</b><br />
-      <sub><!--[Description5]--></sub>
+      <sub>Social Media <br> Test Page</sub>
     </td>
     <td align="center" width="150">
-      <a href=""><img src=".png" width="120" /></a><br />
+      <a href="https://github.com/Aahmad725001"><img src="https://github.com/Aahmad725001.png" width="120" /></a><br />
       <b>Anas</b><br />
-      <sub><!--[Description36]--></sub>
+      <sub>Questions Page</sub>
     </td>
   </tr>
 </table>   

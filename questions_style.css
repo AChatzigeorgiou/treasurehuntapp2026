@@ -7,7 +7,6 @@ body {
     background-repeat: no-repeat;
     background-position: center;
     background-attachment: fixed;
-
 }
 
 .bg {
@@ -30,7 +29,47 @@ header {
     width: 60px;
     display: block;
     margin-right: 30px;
+}
 
+h2 {
+    text-align: center;
+}
+
+#score {
+    text-align: center;
+    padding: 3rem;
+}
+
+#question {
+    text-align: center;
+    padding: 2rem;
+}
+
+#answerArea {
+    text-align: center;
+}
+
+#feedback {
+    text-align: center;
+}
+
+/* Buttons in centre */
+#buttonArea {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+#submitBtn,
+#skipBtn,
+#qrBtn {
+    background-color: orange;
+    color: white;
+    border: 1px solid darkorange;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
 @media (max-width: 600px) {
@@ -41,15 +80,3 @@ header {
         background-repeat: no-repeat;
     }
 }
-#submitBtn,
-#skipBtn,
-#qrBtn {
-    background-color: orange;
-    color: white;
-    border: 1px solid darkorange;
-    padding: 10px 15px;
-    border-radius: 5px;
-}
-
-
-

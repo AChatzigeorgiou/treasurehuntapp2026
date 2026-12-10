@@ -1,7 +1,7 @@
 /* Gen */
 body {
     margin: 0;
-    padding: 3rem;
+    padding: 4rem;
     background-image: url("assets/Treasure_hunt_img.png");
     background-size: cover;
     background-repeat: no-repeat;
@@ -36,13 +36,30 @@ h2 {
 }
 
 #score {
+    font-size: 1.4rem;
+    max-width: 100px;
+    margin: 2rem auto;
     text-align: center;
     padding: 3rem;
+    background-color: #AD8534;
+    color: white;
+    border: 1px white solid;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
 #question {
+    font-size: 1.2rem;
+    max-width: 500px;
+    margin: 1.2rem auto;
     text-align: center;
-    padding: 2rem;
+    background-color: #AD8534;
+    color: white;
+    border: 1px white solid;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
 #answerArea {
@@ -64,9 +81,11 @@ h2 {
 #submitBtn,
 #skipBtn,
 #qrBtn {
+    font-size: 1.1rem;
     background-color: orange;
     color: white;
-    border: 1px solid darkorange;
+    margin-top : 2.5rem;
+    border: 1px white solid;
     padding: 10px 15px;
     border-radius: 5px;
     cursor: pointer;

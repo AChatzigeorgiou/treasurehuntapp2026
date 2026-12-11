@@ -78,8 +78,9 @@ flipButton.onclick = function () {
 };
 
 scanner.addListener('scan', function (content) {
+    alert("QR CODE FOUND: " + content);
     console.log(content);
-    feedback.textContent = content;     // textContent so scanned text is never run as HTML
+    feedback.textContent = content;
 });
 
 startScanner();

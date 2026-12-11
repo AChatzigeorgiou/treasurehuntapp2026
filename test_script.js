@@ -120,14 +120,14 @@ function addApiResult(name, passed, details) {
 
     apiResults.appendChild(row);
 
-    if (passed) {
+    if (passed){
         passedTests++;
     }
 
     finishedTests++;
     apiSummary.textContent = passedTests + "/" + finishedTests + " checks passed.";
 
-    if (finishedTests === totalTests) {
+    if(finishedTests === totalTests) {
         runButton.disabled = false;
     }
 }
@@ -151,7 +151,7 @@ function testApi(name, url, checkResponse) {
 
 // Run the Testing API checks
 function runApiTests() {
-    passedTests = 0;
+    passedTests= 0;
     finishedTests = 0;
 
     apiResults.innerHTML = "";
@@ -188,8 +188,8 @@ function runApiTests() {
         data => data.status === "OK" && data.correct === false
     );
 
-    testApi(
-        "Score is configurable",
+    testApi (
+        " Score is configurable ",
         "https://codecyprus.org/th/test-api/score?score=42",
         data => data.status === "OK" && Number(data.score) === 42
     );

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manual Testing</title>
+    <link rel="stylesheet" href="test_style.css">
+    <link rel="stylesheet" href="manual_test_style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap"
+          rel="stylesheet">
+    <link rel="icon" href="assets/Icon.ico" type="image/x-icon">
+
+    <script src="manual_test_script.js" defer></script>
+</head>
+
+<body>
+<header class="header" id="header">
+    <a href="index.html">
+        <img src="assets/Title.png" alt="Lost un Found home">
+    </a>
+</header>
+
+<main>
+    <h1>LostUnFound</h1>
+    <p>
+        Choose inputs and run individual checks. Results appear in the table below
+    </p>
+
+    <section>
+        <h2>Question answer input preview</h2>
+        <p>
+            Choose a question type, enter an answer
+        </p>
+
+        <div class="form-row">
+            <label for="preview-type">Question type</label>
+            <select id="preview-type">
+                <option value="BOOLEAN">BOOLEAN</option>
+                <option value="MCQ">MCQ</option>
+                <option value="INTEGER">INTEGER</option>
+                <option value="NUMERIC">NUMERIC</option>
+                <option value="TEXT">TEXT</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label id="preview-answer-label">Answer</label>
+            <div id="answer-control"></div>
+        </div>
+
+        <button id="check-answer-format" type="button">Check answer format</button>
+        <p id="format-result" aria-live="polite">No format check has been run.</p>
+    </section>
+
+    <section>
+        <h2>Testing API checks</h2>
+        <p>
+            Change the options and run a request. Each check verifies the response
+            against the values you selected.
+        </p>
+
+        <div class="api-test">
+            <h3>List hunts</h3>
+            <label for="list-count">Number of hunts to request</label>
+            <input id="list-count" type="number" min="0" step="1" value="2">
+            <button id="run-list" type="button">Run list check</button>
+        </div>
+
+        <div class="api-test">
+            <h3>Question</h3>
+            <label for="question-type">Question type</label>
+            <select id="question-type">
+                <option value="BOOLEAN">BOOLEAN</option>
+                <option value="MCQ">MCQ</option>
+                <option value="INTEGER">INTEGER</option>
+                <option value="NUMERIC">NUMERIC</option>
+                <option value="TEXT">TEXT</option>
+                <option value="RANDOM">RANDOM</option>
+            </select>
+
+            <label class="checkbox-label">
+                <input id="question-skippable" type="checkbox">
+                Question can be skipped
+            </label>
+
+            <label class="checkbox-label">
+                <input id="question-location" type="checkbox">
+                Question requires location
+            </label>
+
+            <label class="checkbox-label">
+                <input id="question-completed" type="checkbox">
+                Simulate a completed hunt
+            </label>
+
+            <button id="run-question" type="button">Run question check</button>
+        </div>
+
+        <div class="api-test">
+            <h3>Answer response</h3>
+            <label for="answer-outcome">Simulated answer outcome</label>
+            <select id="answer-outcome">
+                <option value="correct">Correct</option>
+                <option value="incorrect">Incorrect</option>
+            </select>
+
+            <label class="checkbox-label">
+                <input id="answer-completed" type="checkbox">
+                Simulate session completion
+            </label>
+
+            <label class="checkbox-label">
+                <input id="answer-expired" type="checkbox">
+                Simulate an expired session
+            </label>
+
+            <button id="run-answer" type="button">Run answer check</button>
+        </div>
+
+        <div class="api-test">
+            <h3>Score</h3>
+            <label for="score-value">Score to request</label>
+            <input id="score-value" type="number" value="42">
+            <button id="run-score" type="button">Run score check</button>
+        </div>
+
+        <div class="api-test">
+            <h3>Leaderboard</h3>
+            <label for="leaderboard-size">Number of entries to request</label>
+            <input id="leaderboard-size" type="number" min="0" step="1" value="5">
+
+            <label class="checkbox-label">
+                <input id="leaderboard-sorted" type="checkbox">
+                Request sorted results
+            </label>
+
+            <label class="checkbox-label">
+                <input id="leaderboard-prize" type="checkbox">
+                Simulate a hunt with a prize
+            </label>
+
+            <button id="run-leaderboard" type="button">Run leaderboard check</button>
+        </div>
+    </section>
+
+    <section>
+        <h2>Test output</h2>
+        <p id="run-message" aria-live="polite">No API checks have been run yet.</p>
+
+        <div class="table-wrap">
+            <table id="results-table">
+                <thead>
+                <tr>
+                    <th>Test</th>
+                    <th>Expected</th>
+                    <th>Actual response</th>
+                    <th>Result</th>
+                </tr>
+                </thead>
+                <tbody id="results-body"></tbody>
+            </table>
+        </div>
+
+        <button id="clear-output" class="secondary" type="button">
+            Clear output
+        </button>
+    </section>
+</main>
+</body>
+</html>

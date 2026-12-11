@@ -17,7 +17,7 @@ body {
     position: relative;
     padding: 3rem;
     margin: 0;
-    background: url("assets/Table-wallpaper.jpeg") top center / cover no-repeat fixed;
+    background: url("assets/Table-wallpaper.jpeg") top center / cover no-repeat fixed; /*ChatGPT*/
 }
 
 h2 {

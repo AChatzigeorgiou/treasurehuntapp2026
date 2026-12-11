@@ -1,6 +1,4 @@
 ### What's left:
-* App 一 95%
-* Questions 一 80%
 * Test 一 50%
 
 
@@ -101,3 +99,4 @@ Friday 11/12
 
 - Fix notes(Spyros) 
 - Finished automated part of Test page (Fedonas)
+- Finished manual part of Test page (Fedonas)

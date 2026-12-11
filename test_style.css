@@ -155,7 +155,14 @@
         color: #e3ca1d;
     }
 
-
+  .link {
+      font-size: 125%;
+      font-weight: bold;
+      color: #e5af2d;
+      -webkit-text-stroke: 2px #feb740;
+      text-decoration: none;
+      filter: drop-shadow(4px 4px 0px rgba(0, 0, 0, 0.25));
+  }
 
 /************/
 /***Mobile***/
@@ -192,3 +199,4 @@
         padding: 0.55rem;
     }
 }
+

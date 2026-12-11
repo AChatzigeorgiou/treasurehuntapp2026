@@ -1,13 +1,13 @@
 /* Gen */
 body {
     padding: 4rem;
-    background-image: url("assets/Treasure_hunt_img.png");
+    background-image: url("assets/Treasure_hunt_img.png"); /*ChatGPT*/
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
     background-attachment: fixed;
 }
-
+x
 .bg {
     position: fixed;
     top: 0;

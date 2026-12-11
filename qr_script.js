@@ -25,7 +25,7 @@ function makeCamera(mode) {
         start: function () {
             return navigator.mediaDevices.getUserMedia({
                 audio: false,
-                video: { facingMode: { ideal: mode } }
+                video: { facingMode: mode }
             }).then(function (s) {
                 stream = s;
                 return s;
@@ -41,11 +41,16 @@ function makeCamera(mode) {
 }
 
 scanner.start(makeCamera(facing)).catch(showError);
-
 document.getElementById('flipButton').onclick = function () {
-    facing = (facing === 'environment') ? 'user' : 'environment';
-    console.log('Flip pressed, now using:', facing);
-    scanner.start(makeCamera(facing)).catch(showError);
+    if (facing === 'environment') {
+        facing = 'user';
+    } else {
+        facing = 'environment';
+    }
+    console.log(facing);
+    scanner.stop();
+    scanner.start(makeCamera(facing));
+
 };
 
 scanner.addListener('scan', function (content) {

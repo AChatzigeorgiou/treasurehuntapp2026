@@ -1,43 +1,13 @@
-// const playerName =
-//     localStorage.getItem("playerName");
-//
-// const treasureHuntId =
-//     localStorage.getItem("treasureHuntId");
-//
-// console.log(playerName);
-// console.log(treasureHuntId);
-//
-//
-// document.cookie
-//
-//
-//
-// function getGeolocation() {
-//     if (navigator.geolocation) {
-//
-//         navigator.geolocation.getCurrentPosition(showPosition);
-//
-//     } else {
-//
-//         alert("Geolocation is not supported by your browser.");
-//
-//     }
-//
-// }
-//
-// function showPosition(position) {
-//
-//     console.log("Latitude: " + position.coords.latitude + ", Longitude: " +
-//         position.coords.longitude);
-// }
-//
-//
-// getGeolocation();                    // run once immediately
-// setInterval(getGeolocation, 10000);
-
+// |Session Setup|
 const session =
-    new URLSearchParams(window.location.search).get("session");
+    new URLSearchParams(window.location.search).get("session") ||
+    localStorage.getItem("session");
 
+let currentQuestionRequiresLocation = false;
+let lastLocationUpdateTime = 0;
+
+// |Question Display|
+// -TextBox-
 function showAnswerArea(type) {
 
     const area =
@@ -50,10 +20,8 @@ function showAnswerArea(type) {
 
     if (type === "BOOLEAN") {
 
-        area.innerHTML = `
-            <button onclick="submitValue('true')">True</button>
-            <button onclick="submitValue('false')">False</button>
-        `;
+        area.innerHTML = `<button onclick="submitValue('true')">True</button>
+                            <button onclick="submitValue('false')">False</button>`;
 
         submitBtn.style.display = "none";
 
@@ -68,7 +36,6 @@ function showAnswerArea(type) {
         submitBtn.style.display = "none";
 
     } else if (type === "INTEGER") {
-
         area.innerHTML = `<input type="number" id="answer" step="1" placeholder="Whole number">`;
 
     } else if (type === "NUMERIC") {
@@ -79,8 +46,8 @@ function showAnswerArea(type) {
     }
 }
 
+// -Score-
 async function updateScore() {
-
     try {
         const response = await fetch(
             `https://codecyprus.org/th/api/score?session=${encodeURIComponent(session)}`
@@ -97,8 +64,11 @@ async function updateScore() {
     }
 }
 
+// -Current Question-
 async function loadQuestion() {
+    console.log("Session being used:", session);
     try {
+
         const response = await fetch(
             `https://codecyprus.org/th/api/question?session=${encodeURIComponent(session)}`
         );
@@ -111,19 +81,26 @@ async function loadQuestion() {
 
             document.getElementById("question").textContent =
                 data.errorMessages?.join(", ") || "Unable to load question.";
+
             return;
         }
 
-        //Check if all questions have been answered
+        // Check if all questions have been answered
         if (data.completed) {
+            currentQuestionRequiresLocation = false;
+
             document.getElementById("progress").textContent =
-                "!";
+                "DONE!";
+
             document.getElementById("question").textContent =
-                "You answered all the questions.";
+                "You answered all the questions!";
+
             document.getElementById("answerArea").innerHTML =
                 "";
+
             document.getElementById("submitBtn").style.display =
                 "none";
+
             document.getElementById("skipBtn").style.display =
                 "none";
 
@@ -132,7 +109,7 @@ async function loadQuestion() {
             return;
         }
 
-        // question number, total questions, question text, type, skippable
+        // Question number, total questions, question text, type, skippable
         document.getElementById("progress").textContent =
             "Question " +
             (data.currentQuestionIndex + 1) +
@@ -141,37 +118,144 @@ async function loadQuestion() {
 
         document.getElementById("question").innerHTML =
             data.questionText;
+
+        // Check whether this question requires the player's location
+        currentQuestionRequiresLocation =
+            data["requires-location"] === true;
+
         showAnswerArea(data.questionType);
 
         document.getElementById("skipBtn").style.display =
             data.canBeSkipped ? "inline" : "none";
 
         await updateScore();
-
-    } catch (error) {
-        console.error(error);
-
         // https://www.w3schools.com/js/js_errors.asp
+    } catch (error) {
+        console.error("Question loading error:", error);
+
         document.getElementById("progress").textContent =
             "Error";
+
         document.getElementById("question").textContent =
-            "Unable to connect to the Treasure Hunt API.";
+            "Could not load question: " + error.message;
+    }
+
+}
+
+
+// |Geolocation|
+// -Perms and Coords-
+function getCurrentPosition() {
+
+    return new Promise((resolve, reject) => {
+
+        if (!navigator.geolocation) {
+            reject(new Error("Geolocation is not supported by this browser."));
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            resolve,
+            reject,
+            {
+                enableHighAccuracy: true,
+                timeout: 60000,
+                maximumAge: 0
+            }
+        );
+    });
+}
+
+// -Update API-
+async function sendLocation() {
+
+    // The API asks clients to allow at least 30 seconds between location updates
+    const now = Date.now();
+    const thirtySeconds = 30 * 1000;
+
+    if (now - lastLocationUpdateTime < thirtySeconds) {
+        return;
+    }
+
+    // Ask browser for current location
+    const position = await getCurrentPosition();
+
+    const latitude =
+        position.coords.latitude;
+
+    const longitude =
+        position.coords.longitude;
+
+    // Send location to API
+    const response = await fetch(`https://codecyprus.org/th/api/location?session=${encodeURIComponent(session)}&latitude=${encodeURIComponent(latitude)}&longitude=${encodeURIComponent(longitude)}`);
+
+    const data = await response.json();
+
+    if (data.status !== "OK") {
+        throw new Error(
+            data.errorMessages?.join(", ") ||
+            data.message ||
+            "Could not send your location."
+        );
+    }
+
+    lastLocationUpdateTime = Date.now();
+
+    // Show confirmation when the page includes a location status element
+    const locationStatusElement =
+        document.getElementById("locationStatus");
+
+    if (locationStatusElement) {
+        locationStatusElement.textContent = "Location updated!";
     }
 }
 
-function submitAnswer() {
+// -Periodic Location Updates-
+// Periodically refresh location while a location-required question is active
+async function periodicallyUpdateLocation() {
+    if (!currentQuestionRequiresLocation) {
+        return;
+    }
+
+    try {
+        await sendLocation();
+    } catch (error) {
+        console.error("Periodic location update error:", error);
+
+        const locationStatusElement =
+            document.getElementById("locationStatus");
+
+        if (locationStatusElement) {
+            locationStatusElement.textContent =
+                "Could not update location: " + error.message;
+        }
+    }
+}
+
+const repeatUpdateLocation = setInterval(periodicallyUpdateLocation, 60000);
+// To stop periodic updates, call: clearInterval(repeatUpdateLocation);
+
+
+// |Buttons|
+// -Submit-
+async function submitAnswer() {
 
     const answer =
         document.getElementById("answer");
 
     if (answer) {
-        submitValue(answer.value);
+        await submitValue(answer.value);
     }
 }
 
 async function submitValue(answer) {
 
     try {
+
+        // Send location first if question requires it
+        if (currentQuestionRequiresLocation) {
+            await sendLocation();
+        }
 
         const response = await fetch(
             `https://codecyprus.org/th/api/answer?session=${encodeURIComponent(session)}&answer=${encodeURIComponent(answer)}`
@@ -189,18 +273,17 @@ async function submitValue(answer) {
         }
 
     } catch (error) {
-
-        console.error(error);
-
+        console.error("Location or answer error:", error);
         document.getElementById("feedback").textContent =
-            "Unable to submit your answer.";
+            "Error: " + error.message;
     }
+
 }
 
+// -Skip-
 async function skipQuestion() {
 
     try {
-
         const response = await fetch(
             `https://codecyprus.org/th/api/skip?session=${encodeURIComponent(session)}`
         );
@@ -215,7 +298,6 @@ async function skipQuestion() {
         }
 
     } catch (error) {
-
         console.error(error);
 
         document.getElementById("feedback").textContent =
@@ -224,3 +306,4 @@ async function skipQuestion() {
 }
 
 loadQuestion();
+

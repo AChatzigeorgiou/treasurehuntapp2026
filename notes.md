@@ -1,10 +1,7 @@
 ### What's left:
-* Index 一 60%
-* App 一 30%
-* Start 一 40%
-* Questions 一 1%  
-* Leaderboard 一 0%
-* Test 一 0%
+* App 一 95%
+* Questions 一 80%
+* Test 一 50%
 
 
 ### Team Members:
@@ -102,5 +99,5 @@ Thursday 10/12
 ## Meeting 11
 Friday 11/12
 
-- Fix notes (Spyros)
-- Finished with the Testing (Fedonas)
+- Fix notes(Spyros) 
+- Finished automated part of Test page (Fedonas)

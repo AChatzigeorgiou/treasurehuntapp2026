@@ -1,10 +1,248 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>world</title>
-</head>
-<body>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="test_style.css">
+    <script src="test_script.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
 
+    <!-- Tab bar -->
+    <link rel="icon" href="assets/Icon.ico" type="image/x-icon">
+    <title>LostUnFound | Testing</title>
+</head>
+
+<body>
+<!-- Header -->
+<header class="header" id="header">
+    <a href="index.html">
+        <img src="assets/Title.png" alt="Lost un Found">
+    </a>
+</header>
+
+<!-- Main Body -->
+<main>
+    <h2>Testing &amp; Validation</h2>
+    <p id="intro">
+        This page shows our unit tests, Testing API checks, User Acceptance Test plan,
+        and usability review.
+    </p>
+
+    <!-- Unit tests -->
+    <section>
+        <h3>Unit tests: answer formatting</h3>
+        <p>
+            These tests check that answers are formatted correctly before submission.
+            Connect this helper to the one used by the app to test the app's actual code.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Case</th>
+                    <th>Expected</th>
+                    <th>Actual</th>
+                    <th>Result</th>
+                </tr>
+                </thead>
+                <tbody id="unit-results"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Testing API -->
+    <section>
+        <h3>Testing API checks</h3>
+        <p>
+            These checks use simulated API responses. They do not start a real treasure hunt session.
+        </p>
+
+        <div class="button-row">
+            <button id="run-api" type="button">Run API checks</button>
+            <button id="clear-api" class="secondary" type="button">Clear results</button>
+            <span id="api-summary" aria-live="polite"></span>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Check</th>
+                    <th>Result</th>
+                    <th>Details</th>
+                </tr>
+                </thead>
+                <tbody id="api-results">
+                <tr>
+                    <td colspan="3">Not run yet.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <details>
+            <summary>Last API response</summary>
+
+            <pre id="api-response">No response yet.</pre> <!--https://www.w3schools.com/tags/tag_pre.asp-->
+        </details>
+    </section>
+
+    <!-- User acceptance test plan -->
+    <section>
+        <h3>User Acceptance Test Plan</h3>
+        <p>
+            Run these scenarios on a mobile device and desktop browser. Replace “Not run”
+            with the actual result and pass/fail status after testing.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Expected result</th>
+                    <th>Actual result</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Open the landing page and select a treasure hunt.</td>
+                    <td>The page loads and the selected hunt can be opened.</td>
+                    <td>Record after testing.</td>
+                    <td class="pending">Not run</td>
+                </tr>
+                <tr>
+                    <td>Start a session with a valid player name.</td>
+                    <td>The session starts, or a clear error message is shown.</td>
+                    <td>Record after testing.</td>
+                    <td class="pending">Not run</td>
+                </tr>
+                <tr>
+                    <td>Answer a question correctly and incorrectly.</td>
+                    <td>The server checks the answer and the score/result updates.</td>
+                    <td>Record after testing.</td>
+                    <td class="pending">Not run</td>
+                </tr>
+                <tr>
+                    <td>Display text, numerical, Boolean, and multiple-choice questions.</td>
+                    <td>The correct answer controls appear for each question type.</td>
+                    <td>Record after testing.</td>
+                    <td class="pending">Not run</td>
+                </tr>
+                <tr>
+                    <td>Answer a question that requires location.</td>
+                    <td>The app requests location permission and sends coordinates with the answer.</td>
+                    <td>Record device and result after testing.</td>
+                    <td class="pending">Not run</td>
+                </tr>
+                <tr>
+                    <td>Deny location permission.</td>
+                    <td>The app explains the issue and does not silently submit the answer.</td>
+                    <td>Record after testing.</td>
+                    <td class="pending">Not run</td>
+                </tr>
+                <tr>
+                    <td>Skip a question, view the score, and open the leaderboard.</td>
+                    <td>Skipping is handled according to the question rules; score and leaderboard display.</td>
+                    <td>Record after testing.</td>
+                    <td class="pending">Not run</td>
+                </tr>
+                <tr>
+                    <td>Complete or time out a session.</td>
+                    <td>The app explains that the session has ended and displays the final score where available.</td>
+                    <td>Record after testing.</td>
+                    <td class="pending">Not run</td>
+                </tr>
+                <tr>
+                    <td>Use the app on a narrow mobile screen.</td>
+                    <td>Text and controls remain readable and usable.</td>
+                    <td>Record device and result after testing.</td>
+                    <td class="pending">Not run</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Usability assessment -->
+    <section>
+        <h3>Usability Review</h3>
+        <p>
+            Review the finished app using Nielsen’s usability heuristics. Add a finding or
+            improvement for each item after testing.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Heuristic</th>
+                    <th>Review prompt</th>
+                    <th>Finding / improvement</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Visibility of system status</td>
+                    <td>Does the app show loading, answer, score, and location status?</td>
+                    <td>Complete during review.</td>
+                </tr>
+                <tr>
+                    <td>Match with the real world</td>
+                    <td>Are instructions and questions easy to understand?</td>
+                    <td>Complete during review.</td>
+                </tr>
+                <tr>
+                    <td>User control and freedom</td>
+                    <td>Can players recover from mistakes or leave a session?</td>
+                    <td>Complete during review.</td>
+                </tr>
+                <tr>
+                    <td>Consistency and standards</td>
+                    <td>Do buttons and labels behave consistently?</td>
+                    <td>Complete during review.</td>
+                </tr>
+                <tr>
+                    <td>Error prevention</td>
+                    <td>Does the app help prevent invalid answers or missing location data?</td>
+                    <td>Complete during review.</td>
+                </tr>
+                <tr>
+                    <td>Recognition rather than recall</td>
+                    <td>Are the question and answer choices visible when needed?</td>
+                    <td>Complete during review.</td>
+                </tr>
+                <tr>
+                    <td>Flexibility and efficiency</td>
+                    <td>Are common actions straightforward on mobile?</td>
+                    <td>Complete during review.</td>
+                </tr>
+                <tr>
+                    <td>Aesthetic and minimalist design</td>
+                    <td>Is each screen focused on the current task?</td>
+                    <td>Complete during review.</td>
+                </tr>
+                <tr>
+                    <td>Help users recover from errors</td>
+                    <td>Are errors explained clearly, with a useful next step?</td>
+                    <td>Complete during review.</td>
+                </tr>
+                <tr>
+                    <td>Help and documentation</td>
+                    <td>Can players find instructions for using the app?</td>
+                    <td>Complete during review.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <p class="link">
+        <a href="manual_test.html">Manual Testing</a>
+    </p>
+</main>
 </body>
+
 </html>

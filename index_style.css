@@ -1,177 +1,177 @@
   /**************************/
  /* Animation Declarations */
 /**************************/
-@keyframes fade-in {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
+    @keyframes fade-in {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
 
-@keyframes slide-up {
-    from { transform: translateY(100%) }
-    to   { transform: translateY(0%) }
-}
+    @keyframes slide-up {
+        from { transform: translateY(100%) }
+        to   { transform: translateY(0%) }
+    }
 
-@keyframes slide-down {
-    from { transform: translateY(-100%) }
-    to   { transform: translateY(0%) }
-}
+    @keyframes slide-down {
+        from { transform: translateY(-100%) }
+        to   { transform: translateY(0%) }
+    }
 
 
   /***********/
  /* General */
 /***********/
-body {
-    position: relative;
-    padding: 3rem;
-    margin: 0;
-    background: url("assets/Bay.jpeg") top center / cover no-repeat fixed;
-}
+    body {
+        position: relative;
+        padding: 3rem;
+        margin: 0;
+        background: url("assets/Bay.jpeg") top center / cover no-repeat fixed;
+    }
 
-h2{
-    text-align: center;
-    font-size: 500%;
-    font-family: "Pirata One", serif;
-    -webkit-text-stroke: 1px #1a0400; /* 0.001em makes it grey because of AA (antialiasing) */
-    color: #e8b34f;
-    /* *** h-offset | v-offset | blur | color*/
-    filter: drop-shadow(4px 4px 0px rgba(500, 500, 500, 0.5));
-}
+    h2{
+        text-align: center;
+        font-size: 500%;
+        font-family: "Pirata One", serif;
+        -webkit-text-stroke: 1px #1a0400; /* 0.001em makes it grey because of AA (antialiasing) */
+        color: #e8b34f;
+        /* *** h-offset | v-offset | blur | color*/
+        filter: drop-shadow(4px 4px 0px rgba(500, 500, 500, 0.5));
+    }
 
-h3{
-    text-align: center;
-    font-size: 250%;
-    font-family: "Pirata One", serif;
-    -webkit-text-stroke: 1px #795d34; /* 0.001em makes it grey because of AA (antialiasing) */
-    color: #bf8b28;
-    margin-top: 8rem;
-}
+    h3{
+        text-align: center;
+        font-size: 250%;
+        font-family: "Pirata One", serif;
+        -webkit-text-stroke: 1px #795d34; /* 0.001em makes it grey because of AA (antialiasing) */
+        color: #bf8b28;
+        margin-top: 8rem;
+    }
 
-p {
-    text-align: center;
-    font-size: 150%;
-    font-family: "Pirata One", serif;
-}
+    p {
+        text-align: center;
+        font-size: 150%;
+        font-family: "Pirata One", serif;
+    }
 
 
   /*****************/
  /* Classes & IDs */
 /*****************/
-.link {
-    font-size: 125%;
-    font-weight: bold;
-    color: #e5af2d;
-    -webkit-text-stroke: 2px #feb740;
-    text-decoration: none;
-    filter: drop-shadow(4px 4px 0px rgba(0, 0, 0, 0.25));
-}
+    .link {
+        font-size: 125%;
+        font-weight: bold;
+        color: #e5af2d;
+        -webkit-text-stroke: 2px #feb740;
+        text-decoration: none;
+        filter: drop-shadow(4px 4px 0px rgba(0, 0, 0, 0.25));
+    }
 
-.title-image img{
-    display: block;
-    width: 100%;
-    max-inline-size: 50%;
-    margin: 0 auto;
-    animation: fade-in 3.5s ease;
-}
+    .title-image img{
+        display: block;
+        width: 100%;
+        max-inline-size: 50%;
+        margin: 0 auto;
+        animation: fade-in 3.5s ease;
+    }
 
-.start-prompt {
-    animation: fade-in 2s ease 500ms both, slide-down 1500ms ease-in-out 50ms both;
-}
+    .start-prompt {
+        animation: fade-in 2s ease 500ms both, slide-down 1500ms ease-in-out 50ms both;
+    }
 
-.start-button {
-    display: block;
-    width: fit-content;
-    margin-inline: auto;
-    animation: fade-in 1s ease 1s both, slide-up 500ms ease-in-out 1s both;
-}
+    .start-button {
+        display: block;
+        width: fit-content;
+        margin-inline: auto;
+        animation: fade-in 1s ease 1s both, slide-up 500ms ease-in-out 1s both;
+    }
 
-.start-button img {
-    display: block;
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
-    transition: transform 0.2s ease;
-}
+    .start-button img {
+        display: block;
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        transition: transform 0.2s ease;
+    }
 
-.start-button:hover img {
-    transform: scale(1.2);
-}
+    .start-button:hover img {
+        transform: scale(1.2);
+    }
 
-.first-normal-text {
-    font-size: 250%;
-    margin-top: 13rem;
-    animation: fade-in 2.5s ease 2.5s both;
-    color: #00be8c;
-    -webkit-text-stroke: 1px #006843;
-}
+    .first-normal-text {
+        font-size: 250%;
+        margin-top: 13rem;
+        animation: fade-in 2.5s ease 2.5s both;
+        color: #00be8c;
+        -webkit-text-stroke: 1px #006843;
+    }
 
-.Description {
-    font-size: 120%;
-    font-weight: 500;
-    font-family: "Edu NSW ACT Cursive", cursive;
-}
+    .Description {
+        font-size: 120%;
+        font-weight: 500;
+        font-family: "Edu NSW ACT Cursive", cursive;
+    }
 
-.team-table {
-    margin-inline: auto;
-}
+    .team-table {
+        margin-inline: auto;
+    }
 
-.wanted-card {
-    position: relative;
-    width: 240px;
-    height: 360px;
-    margin: 8px;
-    background: url("assets/wanted.png") center / 100% 100% no-repeat;
-    text-align: center;
-    vertical-align: top;
-}
+    .wanted-card {
+        position: relative;
+        width: 240px;
+        height: 360px;
+        margin: 8px;
+        background: url("assets/wanted.png") center / 100% 100% no-repeat;
+        text-align: center;
+        vertical-align: top;
+    }
 
-.wanted-card .portrait {
-    /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Descendant_combinator */
-    position: absolute;
-    left: 40px;
-    top: 108px;
-    width: 161px;
-    height: 176px;
+    .wanted-card .portrait {
+        /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Descendant_combinator */
+        position: absolute;
+        left: 40px;
+        top: 108px;
+        width: 161px;
+        height: 176px;
 
-    object-fit: cover; /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit */
-}
+        object-fit: cover; /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit */
+    }
 
-.wanted-card .details {
-    position: absolute;
-    top: 286px;
-    left: 10px;
-    right: 10px;
+    .wanted-card .details {
+        position: absolute;
+        top: 286px;
+        left: 10px;
+        right: 10px;
 
-    font-family: "Pirata One", serif;
-    color: #432e1e;
-}
+        font-family: "Pirata One", serif;
+        color: #432e1e;
+    }
 
-.wanted-card .details .role {
-    color: #2f2714;
-    font-size: 80%;
-    font-weight: 1000;
-    font-family: "Playwrite FR Trad", cursive;
-}
+    .wanted-card .details .role {
+        color: #2f2714;
+        font-size: 80%;
+        font-weight: 1000;
+        font-family: "Playwrite FR Trad", cursive;
+    }
 
 
-.socials {
-    /*https://css-tricks.com/snippets/css/a-guide-to-flexbox/*/
-    /*https://stackoverflow.com/questions/43301938/using-left-0-and-right-0-on-the-same-element*/
-    position: fixed;
-    right: 1rem;
-    bottom: 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    z-index: 10;
-}
+    .socials {
+        /*https://css-tricks.com/snippets/css/a-guide-to-flexbox/*/
+        /*https://stackoverflow.com/questions/43301938/using-left-0-and-right-0-on-the-same-element*/
+        position: fixed;
+        right: 1rem;
+        bottom: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        z-index: 10;
+    }
 
-.socials img {
-    display: block;
-    width: 70px;
-    max-width: 10vw;
-    height: auto;
-}
+    .socials img {
+        display: block;
+        width: 70px;
+        max-width: 10vw;
+        height: auto;
+    }
 
 
 

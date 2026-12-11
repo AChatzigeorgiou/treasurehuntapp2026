@@ -1,10 +1,7 @@
 ### What's left:
-* Index 一 60%
-* App 一 30%
-* Start 一 40%
-* Questions 一 1%  
-* Leaderboard 一 0%
-* Test 一 0%
+* App 一 95%
+* Questions 一 80%
+* Test 一 50%
 
 
 ### Team Members:
@@ -82,22 +79,23 @@ Tuesday 01/12
 ## Meeting 9
 Tuesday 08/12
 
--Started a bit with the qr_script.js(Andronikos)
--Added API to leaderboard page(Fedonas)
--Added the third post(Spyros,Alexis)
--Updated questions pages(Stearn,Spyros)
+- Started a bit with the qr_script.js(Andronikos)
+- Added API to leaderboard page(Fedonas)
+- Added the third post(Spyros,Alexis)
+- Updated questions pages(Stearn,Spyros)
 
 
 ## Meeting 10
 Thursday 10/12
 
--Updated the qr pages(Spyros,Alexis)
--Updated leaderboard pages(Stearn)
--Added fourth post(Spyros,Alexis)
--Added API to questions(Fedonas)
--Added GEOLOCATION to questions(Fedonas)
+- Updated the qr pages(Spyros,Alexis)
+- Updated leaderboard pages(Stearn)
+- Added fourth post(Spyros,Alexis)
+- Added API to questions(Fedonas)
+- Added GEOLOCATION to questions(Fedonas)
 
 ## Meeting 11
 Friday 11/12
 
--Fix notes(Spyros) 
+- Fix notes(Spyros) 
+- Finished automated part of Test page (Fedonas)

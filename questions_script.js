@@ -126,7 +126,7 @@ async function loadQuestion() {
         showAnswerArea(data.questionType);
 
         document.getElementById("skipBtn").style.display =
-            data.canBeSkipped ? "inline" : "none";
+            data.canBeSkipped ? "inline" : "none";  //https://www.w3schools.com/typescript/typescript_conditional_types.php
 
         await updateScore();
         // https://www.w3schools.com/js/js_errors.asp

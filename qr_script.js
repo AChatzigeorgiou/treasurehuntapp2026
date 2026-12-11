@@ -1,4 +1,5 @@
 console.log('qr_script.js loaded');
+
 var opts = {
     continuous: true,
     video: document.getElementById('preview'),
@@ -12,6 +13,10 @@ var opts = {
 var scanner = new Instascan.Scanner(opts);
 
 var facing = 'environment';   // 'environment' = back camera, 'user' = front camera
+
+function showError(e) {
+    document.getElementById('feedback').innerHTML = 'Camera error: ' + e.name + ' - ' + e.message;
+}
 
 // builds a camera object that InstaScan can start and stop
 function makeCamera(mode) {
@@ -35,15 +40,15 @@ function makeCamera(mode) {
     };
 }
 
-scanner.start(makeCamera(facing));
+scanner.start(makeCamera(facing)).catch(showError);
 
 document.getElementById('flipButton').onclick = function () {
     facing = (facing === 'environment') ? 'user' : 'environment';
     console.log('Flip pressed, now using:', facing);
-    scanner.start(makeCamera(facing));
+    scanner.start(makeCamera(facing)).catch(showError);
 };
 
 scanner.addListener('scan', function (content) {
     console.log(content);
-    document.getElementById("feedback").innerHTML = content;
+    document.getElementById('feedback').innerHTML = content;
 });

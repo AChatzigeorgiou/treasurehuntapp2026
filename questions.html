@@ -3,15 +3,20 @@
 
     <head>
         <meta charset="UTF-8">
+        <!-- Connects the CSS file to style the questions page -->
         <link rel="stylesheet" href="questions_style.css">
+        <!-- makes the page fit the phone screen properly -->
         <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <!-- the main script that loads the questions and checks the answers -->
         <script src="questions_script.js" defer></script>
+        <!-- pirate font from google fonts -->
         <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
 
         <!-- Tab bar -->
         <link rel="icon" href="assets/Icon.ico" type="image/x-icon">
         <title>LostUnFound</title>
 
+        <!-- to read and scan QR codes -->
         <script src="js/instascan.min.js" defer></script>
         <script src="qr_script.js" defer></script>
 
@@ -20,6 +25,7 @@
 
     <body>
 
+    <!-- this is the leaderboard button in the top right corner -->
     <header>
         <a class="leaderboard-button" href="leaderboard.html" aria-label="View Leaderboard">
             <img src="https://cdn-icons-png.flaticon.com/512/1426/1426727.png" alt="Leaderboard Button">
@@ -35,9 +41,11 @@
     <p id="feedback"></p>
     <p id="locationStatus"></p>
 
+    <!-- 3 buttons -->
     <div id="buttonArea">
     <button id="submitBtn" onclick="submitAnswer()">Submit</button>
     <button id="skipBtn" onclick="skipQuestion()">Skip</button>
+        <!-- takes us to the QR scanner page -->
     <button id="qrBtn" onclick="window.location.href='qr.html'">QR</button>
     </div>
     </body>

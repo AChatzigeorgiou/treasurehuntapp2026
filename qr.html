@@ -4,26 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>LostUnFound</title>
-
+    <!-- Connects the CSS file to style the QR scanner page -->
     <link rel="stylesheet" href="qr_style.css">
-
+    <!-- to read and scan QR codes -->
     <script src="js/instascan.min.js"></script>
     <script src="qr_script.js" defer></script>
 
 
-    <!-- Tab bar -->
+    <!-- Tab bar icon -->
     <link rel="icon" href="assets/Icon.ico" type="image/x-icon">
 </head>
 
 <body>
+<!-- this is the back button that takes us back to the questions -->
 <button id="backButton" onclick="window.location.href='questions.html'">
     Back
 </button>
 
 <h2>Scan QR Code</h2>
-
+<!-- Displays the camera -->
 <video id="preview" autoplay muted playsinline></video>
 <br>
+<!-- button to flip the camera -->
 <button id="flipButton">Flip</button>
 
 <p id="feedback">Point the camera at a QR code</p>

@@ -29,7 +29,12 @@ h2 {
     border-radius: 10px;
     background-color: black;
 
-    transform: scaleX(-1) scaleY(1);
+    transform: none !important;
+
+
+
+
+
 }
 
 #feedback {

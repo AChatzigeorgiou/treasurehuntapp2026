@@ -106,8 +106,16 @@ async function loadQuestion() {
 
             await updateScore();
 
+
+            setTimeout(() => {
+                window.location.href = "leaderboard.html";
+            }, 3000);
+
             return;
         }
+
+
+
 
         // Question number, total questions, question text, type, skippable
         document.getElementById("progress").textContent =

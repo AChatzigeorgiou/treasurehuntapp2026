@@ -28,6 +28,9 @@ h2 {
     border: 4px solid #3b2f1e;
     border-radius: 10px;
     background-color: black;
+
+    transform: scaleX(-1) scaleY(1);
+
 }
 
 #feedback {
@@ -58,6 +61,13 @@ button {
     top: 1rem;
     left: 1rem;
     margin-top: 0;
+}
+#preview {
+    transform: none !important;
+}
+
+#preview.front {
+    transform: scaleX(-1) !important; /* front camera: mirror like a selfie */
 }
 
 @media (max-width: 600px) {

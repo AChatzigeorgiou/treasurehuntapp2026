@@ -1,6 +1,5 @@
 /* Gen */
 body {
-    margin: 0;
     padding: 4rem;
     background-image: url("assets/Treasure_hunt_img.png");
     background-size: cover;
@@ -46,7 +45,6 @@ h2 {
     border: 1px white solid;
     padding: 10px 15px;
     border-radius: 5px;
-    cursor: pointer;
 }
 
 #question {

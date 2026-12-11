@@ -43,7 +43,8 @@ function makeCamera(mode) {
                 video: { facingMode: mode }
             }).then(function (s) {
                 stream = s;
-                video.srcObject = s;               // works in current browsers
+                video.srcObject = s;
+                video.classList.toggle('front', mode === 'user');
                 var p = video.play();
                 if (p && p.catch) { p.catch(function () {}); }
                 return s;

@@ -31,10 +31,6 @@ h2 {
 
     transform: scaleX(-1) scaleY(1);
 
-
-
-
-
 }
 
 #feedback {
@@ -65,6 +61,13 @@ button {
     top: 1rem;
     left: 1rem;
     margin-top: 0;
+}
+#preview {
+    transform: none !important;       /* back camera: no mirroring */
+}
+
+#preview.front {
+    transform: scaleX(-1) !important; /* front camera: mirror like a selfie */
 }
 
 @media (max-width: 600px) {

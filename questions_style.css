@@ -77,7 +77,6 @@ h2 {
     gap: 15px;
     margin: 20px 0;
 }
-
 #submitBtn,
 #skipBtn,
 #qrBtn {
@@ -89,6 +88,18 @@ h2 {
     padding: 10px 15px;
     border-radius: 5px;
     cursor: pointer;
+}
+#feedback {
+    display: block;
+    width: fit-content; /* shrink to the text instead of full width */
+    max-width: 90%;
+    margin: 12px auto; /* center it */
+    background-color: #b08a3e; /* same gold-brown as #score / #question */
+    color: white;
+    font-size: 1.1rem;
+    text-align: center;
+    border-radius: 6px;
+    border: 2px solid #8a6a2a;
 }
 
 @media (max-width: 600px) {

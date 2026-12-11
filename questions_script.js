@@ -271,6 +271,7 @@ async function submitValue(answer) {
 
         const data = await response.json();
 
+
         document.getElementById("feedback").textContent =
             data.message;
 

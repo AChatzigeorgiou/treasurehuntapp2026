@@ -1,20 +1,27 @@
-var scanner = new Instascan.Scanner({ video: document.getElementById('preview') });
-var cameras = [];
-var current = 0;
-
-// get the cameras and start the first one
-Instascan.Camera.getCameras().then(function (list) {
-    cameras = list;
-    scanner.start(cameras[current]);
-});
-
-// the Flip button goes to the next camera
-document.getElementById('flipButton').onclick = function () {
-    current = (current + 1) % cameras.length;
-    scanner.start(cameras[current]);
+var opts = {
+    continuous: true,
+    video: document.getElementById('preview'),
+    mirror: true,
+    captureImage: false,
+    backgroundScan: true,
+    refractoryPeriod: 5000,
+    scanPeriod: 1
 };
 
-// when a QR code is scanned, show what it says
+var scanner = new Instascan.Scanner(opts);
+
+Instascan.Camera.getCameras().then(function (cameras) {
+    if (cameras.length > 0) {
+        scanner.start(cameras[0]);
+    } else {
+        console.error('No cameras found.');
+        alert("No cameras found.");
+    }
+}).catch(function (e) {
+    console.error(e);
+});
+
 scanner.addListener('scan', function (content) {
-    document.getElementById('feedback').innerHTML = content;
+    console.log(content);
+    document.getElementById("feedback").innerHTML = content;
 });

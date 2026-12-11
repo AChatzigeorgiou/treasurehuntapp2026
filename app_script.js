@@ -24,7 +24,7 @@ fetch("https://codecyprus.org/th/api/list")
             // Open start.html and pass hunts' UUID in the URL
             link.href = `start.html?uuid=${encodeURIComponent(hunt.uuid)}`;
 
-            image.src = "https://cdn-icons-png.flaticon.com/512/1355/1355893.png";  // Probably temporary
+            image.src = "https://cdn-icons-png.flaticon.com/512/210/210593.png";
             image.alt = ""; // not needed since the hunt name describes the link
 
             name.textContent = hunt.name;   //  the hunts title

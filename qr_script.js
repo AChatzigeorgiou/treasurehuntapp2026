@@ -1,7 +1,7 @@
 var opts = {
     continuous: true,
     video: document.getElementById('preview'),
-    mirror: true,
+    mirror: false,
     captureImage: false,
     backgroundScan: true,
     refractoryPeriod: 5000,
@@ -10,16 +10,36 @@ var opts = {
 
 var scanner = new Instascan.Scanner(opts);
 
-Instascan.Camera.getCameras().then(function (cameras) {
-    if (cameras.length > 0) {
-        scanner.start(cameras[0]);
-    } else {
-        console.error('No cameras found.');
-        alert("No cameras found.");
-    }
-}).catch(function (e) {
-    console.error(e);
-});
+var facing = 'environment';   // 'environment' = back camera, 'user' = front camera
+
+// builds a camera object that InstaScan can start and stop
+function makeCamera(mode) {
+    var stream = null;
+    return {
+        start: function () {
+            return navigator.mediaDevices.getUserMedia({
+                audio: false,
+                video: { facingMode: { ideal: mode } }
+            }).then(function (s) {
+                stream = s;
+                return s;
+            });
+        },
+        stop: function () {
+            if (stream) {
+                stream.getTracks().forEach(function (t) { t.stop(); });
+                stream = null;
+            }
+        }
+    };
+}
+
+scanner.start(makeCamera(facing));
+
+document.getElementById('flipButton').onclick = function () {
+    facing = (facing === 'environment') ? 'user' : 'environment';
+    scanner.start(makeCamera(facing));
+};
 
 scanner.addListener('scan', function (content) {
     console.log(content);

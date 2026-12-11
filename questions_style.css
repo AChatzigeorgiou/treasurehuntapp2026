@@ -109,7 +109,7 @@ h2 {
     border: 2px solid #8a6a2a;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     body {
         background-image: url("assets/mobile_treaure_hunt.png");
         background-size: cover;

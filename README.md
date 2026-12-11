@@ -47,7 +47,7 @@ You already have the key 🧠
     <td align="center" width="150">
       <a href="https://github.com/AChatzigeorgiou"><img src="https://github.com/AChatzigeorgiou.png" width="120" /></a><br />
       <b>Andronikos</b><br />
-      <sub>Start page <br> Questions Page</sub>
+      <sub>Start page <br> Questions Page<br> Leaderboard<br> QR</sub>
     </td>
     <td align="center" width="150">
       <a href="https://github.com/StearnC"><img src="https://github.com/StearnC.png" width="120" /></a><br />
@@ -57,19 +57,19 @@ You already have the key 🧠
     <td align="center" width="150">
       <a href="https://github.com/FedonasMelis"><img src="https://github.com/FedonasMelis.png" width="120" /></a><br />
       <b>Fedonas</b><br />
-      <sub>Landing Page <br> App Page <br> Questions Page</sub>
+      <sub>Landing Page <br> App Page <br> Questions Page <br> Test </sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="150">
       <a href="https://github.com/spyroscon24"><img src="https://github.com/spyroscon24.png" width="120" /></a><br />
       <b>Spyros</b><br />
-      <sub>Social Media <br> Test Page</sub>
+      <sub>Social Media <br> QR </sub>
     </td>
     <td align="center" width="150">
       <a href="https://github.com/AlexisPavlou"><img src="https://github.com/AlexisPavlou.png" width="120" /></a><br />
       <b>Alexis</b><br />
-      <sub>Social Media <br> Test Page</sub>
+      <sub>Social Media <br> QR </sub>
     </td>
     <td align="center" width="150">
       <a href="https://github.com/Aahmad725001"><img src="https://github.com/Aahmad725001.png" width="120" /></a><br />

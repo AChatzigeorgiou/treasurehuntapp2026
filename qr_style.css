@@ -1,0 +1,35 @@
+body {
+    padding: 4rem;
+    background-image: url("assets/Treasure_hunt_img.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+button {
+    font-size: 16px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #b8860b;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #8b6508;
+}
+
+#preview {
+    width: 90%;
+    max-width: 400px;
+    border: 4px solid #3b2f1e;
+    border-radius: 10px;
+    background-color: black;
+}
+
+#feedback {
+    font-size: 20px;
+    font-weight: bold;
+}

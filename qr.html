@@ -4,8 +4,18 @@
     <meta charset="UTF-8">
     <title>LostUnFound</title>
 
+
     <script src="js/instascan.min.js"></script>
     <script src="qr_script.js" defer></script>
+    <link rel="stylesheet" href="qr_style.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+
+    <!-- Tab bar -->
+    <link rel="icon" href="assets/Icon.ico" type="image/x-icon">
+
+
+
 </head>
 
 <body>
@@ -14,9 +24,15 @@
 </button>
 <h2>Scan QR Code</h2>
 
-<video id="preview"></video>
+<button id="scanButton">Start Scanning</button>
+
+<div id="scannerArea" style="display: none;">
+    <video id="preview"></video>
+    <br>
+    <button id="switchButton">Switch Camera</button>
+    <button id="stopButton">Stop</button>
+</div>
 
 <p id="feedback"></p>
 
 </body>
-</html>

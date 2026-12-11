@@ -16,35 +16,37 @@ async function loadLeaderboard() {
         );
 
         const data = await response.json();
-
         console.log("DATA:", data);
 
-        const board =
-            document.getElementById("leaderboard");
+        const board = document.getElementById("leaderboard");
 
-        data.leaderboard.slice(0,10).forEach((player,index) => {
+        board.innerHTML = "";
+        const sortedPlayers = [...(data.leaderboard ?? [])]
+            .sort((a, b) => Number(b.score) - Number(a.score))
+            .slice(0, 10);
 
-            board.innerHTML += `
-        <div class="player">
+        sortedPlayers.forEach((player, index) => {
+            const row = document.createElement("div");
+            row.className = "player";
 
-            <div class="rank">
-                #${index + 1}
-            </div>
+            const rank = document.createElement("div");
+            rank.className = "rank";
+            rank.textContent = `#${index + 1}`;
 
-            <div class="name">
-                ${player.player}
-            </div>
+            const name = document.createElement("div");
+            name.className = "name";
+            name.textContent = player.player;
 
-            <div class="score">
-                ${player.score}
-            </div>
+            const score = document.createElement("div");
+            score.className = "score";
+            score.textContent = player.score;
 
-        </div>
-    `;
-
+            row.append(rank, name, score);
+            board.appendChild(row);
         });
 
     }
+
     catch(error) {
 
         console.error("ERROR:", error);

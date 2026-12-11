@@ -66,11 +66,13 @@ h2 {
 
 /* Button Text */
 .button span {
-    color: #d4b06b;
+    color: #fff0c3;
+    -webkit-text-stroke: 1px #ffb714;
     display: block;
     margin-top: 12px;
     font-size: 18px;
     font-weight: bold;
+
 }
 p {
     text-align: center;

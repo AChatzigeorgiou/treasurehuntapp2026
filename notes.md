@@ -77,27 +77,30 @@ Tuesday 01/12
 - Updated Start Page (Fedonas)
 - Updated README.md (Fedonas)
 - Created Leaderboard (Stearn)
+- Started the Testing (Fedonas)
 
 
 ## Meeting 9
 Tuesday 08/12
 
--Started a bit with the qr_script.js(Andronikos)
--Added API to leaderboard page(Fedonas)
--Added the third post(Spyros,Alexis)
--Updated questions pages(Stearn,Spyros)
-
+- Started a bit with the qr_script.js (Andronikos)
+- Added API to leaderboard page (Fedonas)
+- Added the third post (Spyros,Alexis)
+- Updated questions pages (Stearn,Spyros)
+- Progressed with the Testing (Fedonas)
 
 ## Meeting 10
 Thursday 10/12
 
--Updated the qr pages(Spyros,Alexis)
--Updated leaderboard pages(Stearn)
--Added fourth post(Spyros,Alexis)
--Added API to questions(Fedonas)
--Added GEOLOCATION to questions(Fedonas)
+- Updated the qr pages (Spyros,Alexis)
+- Updated leaderboard pages (Stearn)
+- Added fourth post (Spyros,Alexis)
+- Added API to questions (Fedonas)
+- Added GEOLOCATION to questions (Fedonas)
+- Updated the Testing (Fedonas)
 
 ## Meeting 11
 Friday 11/12
 
--Fix notes(Spyros) 
+- Fix notes (Spyros)
+- Finished with the Testing (Fedonas)

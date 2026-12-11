@@ -1,3 +1,4 @@
+console.log('qr_script.js loaded');
 var opts = {
     continuous: true,
     video: document.getElementById('preview'),
@@ -38,6 +39,7 @@ scanner.start(makeCamera(facing));
 
 document.getElementById('flipButton').onclick = function () {
     facing = (facing === 'environment') ? 'user' : 'environment';
+    console.log('Flip pressed, now using:', facing);
     scanner.start(makeCamera(facing));
 };
 

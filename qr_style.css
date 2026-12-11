@@ -63,7 +63,7 @@ button {
     margin-top: 0;
 }
 #preview {
-    transform: scaleX(-1) !important; /* back camera: reverse the current view */
+    transform: none !important;
 }
 
 #preview.front {

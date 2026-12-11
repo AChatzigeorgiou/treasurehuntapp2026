@@ -31,7 +31,16 @@ header {
 }
 
 h2 {
+    font-size: 1.6rem;
+    max-width: 100px;
+    margin: 2rem auto;
     text-align: center;
+    padding: 3rem;
+    background-color: #AD8534;
+    color: white;
+    border: 1px white solid;
+    padding: 10px 15px;
+    border-radius: 5px;
 }
 
 #score {

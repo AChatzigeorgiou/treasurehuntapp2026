@@ -111,7 +111,7 @@ h2 {
 
 @media (max-width: 600px) {
     body {
-        background-image: url('/assets/mobile_treaure_hunt.png');
+        background-image: url('assets/mobile_treaure_hunt.png');
         background-size: cover;
         background-position: center top;
         background-repeat: no-repeat;
